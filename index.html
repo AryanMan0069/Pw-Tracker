@@ -1340,6 +1340,7 @@ async function syncNow(){
   unsaved=false;setSyncStatus('Synced','ok');
 }
 window.addEventListener('beforeunload',e=>{
+  if(window._lensLaunching)return;
   let timerRunning=false;
   try{const s=tState();timerRunning=!!(s&&s.running);}catch(_){}
   if(timerRunning||(sb&&currentUser&&(unsaved||isSyncing))){e.preventDefault();e.returnValue='';}
@@ -5716,6 +5717,7 @@ function closeAiCompanion(){
    If you rename the Shortcut in the Shortcuts app, change the name below. */
 var LENS_SHORTCUT_NAME='LensSolve';
 function runLensShortcut(){
+  window._lensLaunching=true;setTimeout(function(){window._lensLaunching=false;},2500);
   window.location.href='shortcuts://run-shortcut?name='+encodeURIComponent(LENS_SHORTCUT_NAME);
 }
 if(!/Mac/i.test(navigator.platform||''))document.documentElement.classList.add('not-mac');
